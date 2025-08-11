@@ -1,9 +1,12 @@
-<?
+<?php
+
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\V1\PublicController;
+use App\Support\Api\ApiResponse;
+
+
 
 Route::prefix('v1')->group(function () {
-    // Route::get('/home', [PublicController::class, 'home']);
-    // Route::get('/contact', [PublicController::class, 'contact']);
-    // Route::get('/setting', [PublicController::class, 'setting']);
+    Route::get('/login', function () {
+        return ApiResponse::error('Unauthorized', 401, 'Please login first');
+    })->name('login');
 });

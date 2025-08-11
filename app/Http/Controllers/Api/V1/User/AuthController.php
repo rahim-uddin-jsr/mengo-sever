@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-   public function register(UserRegisterRequest $request)
+    public function register(UserRegisterRequest $request)
     {
         $data = $request->validated();
         $user = User::create([
@@ -35,12 +35,14 @@ class AuthController extends Controller
         $user = User::where('email', $request->email)->first();
 
         if (! $user || ! Hash::check($request->password, $user->password)) {
-            return response()->json(['success' => false, 'message' => 'Invalid credentials'], 422);
+            return ApiResponse::error('Invalid credentials', 401, [
+                'errors' => ['email' => ['The provided credentials are incorrect.']]
+            ]);
         }
 
         $token = $user->createToken('user-api', ['user:*'])->plainTextToken;
 
-       return ApiResponse::success(
+        return ApiResponse::success(
             'Login successful',
             ['token' => $token, 'user' => $user]
         );
@@ -48,12 +50,12 @@ class AuthController extends Controller
 
     public function me(Request $request)
     {
-        return ApiResponse::success(null, $request->user());
+        return ApiResponse::success('Data got successfully', $request->user(),200);
     }
 
     public function logout(Request $request)
     {
-       $request->user()->currentAccessToken()->delete();
+        $request->user()->currentAccessToken()->delete();
         return ApiResponse::success('Logged out');
     }
 

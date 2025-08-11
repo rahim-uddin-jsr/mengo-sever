@@ -16,7 +16,9 @@ class AuthController extends Controller
         $admin = Admin::where('email', $request->email)->first();
 
         if (! $admin || ! Hash::check($request->password, $admin->password)) {
-            return response()->json(['success' => false, 'message' => 'Invalid credentials'], 422);
+            return ApiResponse::error('Invalid credentials', 401, [
+                'errors' => ['email' => ['The provided credentials are incorrect.']]
+            ]);
         }
 
         $token = $admin->createToken('admin-api', ['admin:*'])->plainTextToken;
@@ -29,13 +31,14 @@ class AuthController extends Controller
 
     public function me(Request $request)
     {
-                return ApiResponse::success(null, $request->user());
+        return ApiResponse::success('Data found successfully', ['admin'=>$request->user()]);
     }
 
     public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();
-        return ApiResponse::success('Logged out');    }
+        return ApiResponse::success('Logged out');   
+     }
 
     public function logoutAll(Request $request)
     {

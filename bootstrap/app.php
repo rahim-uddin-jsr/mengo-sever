@@ -9,7 +9,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__ . '/../routes/web.php',
         api: [
-            __DIR__ . '/../routes/v1/public.php',
+            __DIR__ . '/../routes/api/v1/public.php',
             __DIR__ . '/../routes/api/v1/user.php',
             __DIR__ . '/../routes/api/v1/admin.php',
 
@@ -28,5 +28,5 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+
     })->create();
